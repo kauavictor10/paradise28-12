@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Paradiso - Loteamento residencial de alto padrão em Icaraí de Amontada"
+    />
+    <title>Paradiso - Icaraí de Amontada | RE/MAX Seu Imóvel</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --gold-primary: #b8860b;
+        --gold-secondary: #c9a961;
+        --gold-dark: #9a7209;
+        --gold-light: #daa520;
+        --cyan-primary: #00acc1;
+        --cyan-dark: #008fa1;
+        --text-dark: #333;
+        --text-medium: #555;
+        --text-light: #666;
+        --text-muted: #999;
+        --bg-light: #fafafa;
+        --white: #ffffff;
+        --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.1);
+        --shadow-md: 0 5px 20px rgba(0, 0, 0, 0.15);
+        --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.2);
+        --shadow-xl: 0 15px 40px rgba(0, 0, 0, 0.4);
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        color: var(--text-dark);
+        overflow-x: hidden;
+        background: var(--white);
+        line-height: 1.6;
+      }
+
+      .header {
+        background: var(--white);
+        padding: 15px 8%;
+        box-shadow: var(--shadow-sm);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        text-align: center;
+      }
+      .header-logo {
+        height: 60px;
+        display: inline-block;
+      }
+
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        background-image: url("banner/banner1.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 80px 8%;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 1;
+      }
+      .hero-logo-container {
+        position: absolute;
+        left: 10%;
+        top: 50%;
+        transform: translateY(-50%);
+        max-width: 450px;
+        z-index: 2;
+      }
+      .hero-logo {
+        width: 100%;
+        display: block;
+        filter: brightness(1.5) contrast(1.2);
+      }
+      .hero-form-wrapper {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+        max-width: 380px;
+      }
+      .hero-form-title {
+        color: var(--white);
+        font-size: 20px;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 20px;
+        line-height: 1.4;
+        text-transform: uppercase;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+      }
+      .hero-form {
+        background: var(--gold-primary);
+        padding: 25px 30px;
+        border-radius: 28px;
+        box-shadow: var(--shadow-xl);
+      }
+      .hero-form input {
+        width: 100%;
+        padding: 14px 18px;
+        border-radius: 12px;
+        border: none;
+        font-size: 15px;
+        font-family: "Montserrat", sans-serif;
+        margin-bottom: 16px;
+        transition: all 0.3s ease;
+      }
+      .hero-form input:focus {
+        outline: 3px solid var(--gold-secondary);
+        transform: scale(1.02);
+      }
+      .hero-form input::placeholder {
+        color: #aaa;
+      }
+      .hero-form-button {
+        width: 100%;
+        padding: 16px;
+        margin-top: 10px;
+        background: var(--gold-primary);
+        color: var(--white);
+        border: none;
+        border-radius: 24px;
+        font-size: 17px;
+        font-weight: 700;
+        cursor: pointer;
+        text-transform: uppercase;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        transition: all 0.3s ease;
+        font-family: "Montserrat", sans-serif;
+      }
+      .hero-form-button:hover {
+        background: var(--gold-dark);
+        transform: translateY(-3px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+      }
+      .hero-form-button:active {
+        transform: translateY(-1px);
+      }
+
+      .nav-menu-wrapper {
+        background: linear-gradient(
+          90deg,
+          var(--gold-secondary),
+          var(--gold-primary),
+          var(--gold-secondary)
+        );
+        width: 100%;
+        padding: 25px 0;
+      }
+      .nav-menu {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        justify-items: center;
+        gap: 20px;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 0 8%;
+      }
+      .nav-menu button {
+        background: var(--gold-primary);
+        color: var(--white);
+        border: none;
+        padding: 16px 45px;
+        border-radius: 50px;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        font-family: "Montserrat", sans-serif;
+        box-shadow: var(--shadow-md);
+        width: 100%;
+        max-width: 300px;
+      }
+      .nav-menu button:hover {
+        background: var(--gold-dark);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      }
+      .nav-menu button:active {
+        transform: translateY(-1px);
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+      .section-title h2 {
+        font-size: 48px;
+        font-weight: 800;
+        color: var(--gold-primary);
+        text-transform: uppercase;
+        position: relative;
+        display: inline-block;
+        letter-spacing: 2px;
+      }
+      .section-title h2::after {
+        content: "";
+        position: absolute;
+        bottom: -8px;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: var(--gold-primary);
+        border-radius: 2px;
+      }
+
+      .section-sobre {
+        background: var(--bg-light);
+        padding: 100px 8%;
+      }
+      .sobre-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+      }
+      .sobre-content h2 {
+        font-size: 52px;
+        font-weight: 800;
+        color: var(--gold-primary);
+        margin-bottom: 30px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+      .sobre-content p {
+        font-size: 18px;
+        color: var(--text-medium);
+        line-height: 1.9;
+        text-align: justify;
+      }
+      .sobre-content .highlight {
+        color: var(--gold-primary);
+        font-weight: 700;
+      }
+      .sobre-map img {
+        width: 100%;
+        border-radius: 20px;
+        box-shadow: var(--shadow-lg);
+        display: block;
+      }
+
+      .section-peek {
+        position: relative;
+        height: 250px;
+        overflow: hidden;
+        background: var(--white);
+      }
+      .peek-bg {
+        position: absolute;
+        inset: -40px 0;
+        background-image: url("banner/banner1.png");
+        background-size: cover;
+        background-position: center;
+        transform: translate3d(0, 0, 0) scale(1.15);
+        will-change: transform;
+      }
+
+      .section-detalhes {
+        background: var(--white);
+        padding: 100px 8%;
+      }
+      .detalhes-container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      .detalhes-cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+        margin-bottom: 60px;
+      }
+      .detail-card {
+        background: linear-gradient(
+          135deg,
+          var(--gold-primary),
+          var(--gold-light)
+        );
+        color: var(--white);
+        padding: 35px 25px;
+        border-radius: 18px;
+        text-align: center;
+        box-shadow: var(--shadow-md);
+        transition: all 0.3s ease;
+      }
+      .detail-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(184, 134, 11, 0.4);
+      }
+      .detail-card h3 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .detail-card p {
+        font-size: 22px;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+      .detalhes-image {
+        width: 100%;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: var(--shadow-lg);
+        aspect-ratio: 16 / 9;
+      }
+      .detalhes-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .section-comprar {
+        background: var(--bg-light);
+        padding: 100px 8%;
+      }
+      .comprar-container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      .comprar-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+      }
+      .comprar-card {
+        background: linear-gradient(
+          135deg,
+          var(--gold-primary),
+          var(--gold-light)
+        );
+        color: var(--white);
+        padding: 40px 35px;
+        border-radius: 18px;
+        text-align: center;
+        box-shadow: var(--shadow-md);
+        transition: all 0.3s ease;
+      }
+      .comprar-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(184, 134, 11, 0.4);
+      }
+      .comprar-card h3 {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 18px;
+        letter-spacing: 0.5px;
+      }
+      .comprar-card p {
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      .section-galeria {
+        background: var(--white);
+        padding: 100px 8%;
+      }
+      .galeria-container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      .galeria-slider {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: var(--shadow-lg);
+        background: #000;
+        aspect-ratio: 16 / 9;
+      }
+      .galeria-track {
+        display: flex;
+        height: 100%;
+        transition: transform 0.5s ease;
+        will-change: transform;
+      }
+      .galeria-item {
+        min-width: 100%;
+        height: 100%;
+        flex-shrink: 0;
+        position: relative;
+      }
+      .galeria-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .slider-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(184, 134, 11, 0.9);
+        color: var(--white);
+        font-size: 32px;
+        font-weight: bold;
+        cursor: pointer;
+        user-select: none;
+        z-index: 10;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        border: none;
+      }
+      .slider-arrow:hover {
+        background: var(--gold-dark);
+        transform: translateY(-50%) scale(1.1);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      }
+      .slider-arrow:active {
+        transform: translateY(-50%) scale(1.05);
+      }
+      .slider-arrow.left {
+        left: 20px;
+      }
+      .slider-arrow.right {
+        right: 20px;
+      }
+
+      .section-localizacao {
+        background: var(--bg-light);
+        padding: 100px 8%;
+      }
+      .localizacao-container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      .map-container {
+        width: 100%;
+        height: 500px;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: var(--shadow-lg);
+        background: var(--white);
+      }
+      .map-container iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+        display: block;
+      }
+
+      .section-contato {
+        background: linear-gradient(
+          135deg,
+          var(--gold-secondary),
+          var(--gold-primary)
+        );
+        padding: 100px 8%;
+      }
+      .contato-container {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+      .contato-text {
+        text-align: center;
+        color: var(--white);
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 50px;
+        line-height: 1.6;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+      }
+      .contato-form {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .contato-form input {
+        width: 100%;
+        padding: 18px 25px;
+        border: none;
+        border-radius: 50px;
+        font-size: 16px;
+        font-family: "Montserrat", sans-serif;
+        margin-bottom: 18px;
+        transition: all 0.3s ease;
+      }
+      .contato-form input:focus {
+        outline: 3px solid var(--white);
+        transform: scale(1.02);
+      }
+      .contato-form input::placeholder {
+        color: var(--text-muted);
+      }
+      .contato-form button {
+        width: 100%;
+        max-width: 300px;
+        padding: 18px;
+        background: var(--gold-primary);
+        color: var(--white);
+        border: none;
+        border-radius: 50px;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: block;
+        margin: 20px auto 0;
+        text-transform: uppercase;
+        font-family: "Montserrat", sans-serif;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      }
+      .contato-form button:hover {
+        background: var(--gold-dark);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
+      }
+      .contato-form button:active {
+        transform: translateY(-1px);
+      }
+
+      .footer {
+        background: var(--white);
+        padding: 60px 8% 40px;
+        border-top: 1px solid #e0e0e0;
+      }
+      .footer-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        text-align: center;
+      }
+      .footer-divider {
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--cyan-primary),
+          transparent
+        );
+        margin: 0 0 40px 0;
+      }
+      .footer-logo {
+        margin-bottom: 25px;
+      }
+      .footer-logo img {
+        height: 80px;
+        display: inline-block;
+      }
+      .footer-company {
+        margin-bottom: 30px;
+      }
+      .footer-company h4 {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 10px;
+      }
+      .footer-company p {
+        font-size: 15px;
+        color: var(--text-light);
+        line-height: 1.7;
+        margin: 5px 0;
+      }
+      .footer-legal {
+        margin-top: 30px;
+      }
+      .footer-legal p {
+        font-size: 14px;
+        color: var(--text-muted);
+        font-style: italic;
+        margin-bottom: 20px;
+      }
+      .footer-social {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin: 10px 0 35px;
+}
+
+.social-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--gold-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(184, 134, 11, 0.25);
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  text-decoration: none;
+}
+
+.social-icon svg {
+  width: 26px;
+  height: 26px;
+  fill: #fff;
+}
+
+.social-icon:hover {
+  background: var(--gold-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(184, 134, 11, 0.35);
+}
+
+.social-icon:active {
+  transform: translateY(-1px);
+}
+
+
+      .btn-termos {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 35px;
+        border-radius: 50px;
+        background: var(--cyan-primary);
+        color: var(--white);
+        font-weight: 600;
+        font-size: 16px;
+        text-decoration: none;
+        box-shadow: 0 8px 20px rgba(0, 172, 193, 0.3);
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .btn-termos:hover {
+        background: var(--cyan-dark);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 25px rgba(0, 172, 193, 0.4);
+      }
+      .btn-termos:active {
+        transform: translateY(-1px);
+      }
+
+      .whatsapp-float {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, #25d366, #128c7e);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        cursor: pointer;
+        z-index: 1000;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+        50% {
+          box-shadow: 0 8px 35px rgba(37, 211, 102, 0.6);
+        }
+      }
+      .whatsapp-float:hover {
+        transform: scale(1.1);
+        box-shadow: 0 10px 30px rgba(37, 211, 102, 0.6);
+      }
+      .whatsapp-float:active {
+        transform: scale(1.05);
+      }
+      .whatsapp-float svg {
+        width: 40px;
+        height: 40px;
+        fill: var(--white);
+      }
+
+      @media (max-width: 1200px) {
+        .hero {
+          flex-direction: column;
+          justify-content: center;
+          padding: 80px 5%;
+        }
+        .hero-logo-container {
+          position: static;
+          transform: none;
+          margin-bottom: 40px;
+          max-width: 260px;
+        }
+        .hero-form-wrapper {
+          max-width: 400px;
+        }
+        .sobre-container {
+          grid-template-columns: 1fr;
+          gap: 50px;
+        }
+        .detalhes-cards {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .comprar-cards {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 768px) {
+        .section-title h2 {
+          font-size: 36px;
+        }
+        .nav-menu-wrapper {
+          padding: 20px 0;
+        }
+        .nav-menu {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 12px;
+          padding: 0 20px;
+          max-width: 100%;
+        }
+        .nav-menu button {
+          padding: 14px 20px;
+          font-size: 14px;
+          max-width: 100%;
+          width: 100%;
+        }
+        .hero-form-title {
+          font-size: 18px;
+        }
+        .sobre-content h2 {
+          font-size: 38px;
+        }
+        .detalhes-cards {
+          grid-template-columns: 1fr;
+        }
+        .slider-arrow {
+          width: 48px;
+          height: 48px;
+          font-size: 28px;
+        }
+        .slider-arrow.left {
+          left: 10px;
+        }
+        .slider-arrow.right {
+          right: 10px;
+        }
+        .contato-text {
+          font-size: 22px;
+        }
+        .map-container {
+          height: 380px;
+        }
+        .section-peek {
+          height: 200px;
+        }
+        .peek-bg {
+          inset: -50px 0;
+          transform: translate3d(0, 0, 0) scale(1.2);
+        }
+        .whatsapp-float {
+          width: 60px;
+          height: 60px;
+          bottom: 20px;
+          right: 20px;
+        }
+        .whatsapp-float svg {
+          width: 32px;
+          height: 32px;
+        }
+      }
+      @media (max-width: 480px) {
+        .header-logo {
+          height: 50px;
+        }
+        .hero {
+          padding: 60px 5%;
+        }
+        .section-title h2 {
+          font-size: 28px;
+        }
+        .nav-menu {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 10px;
+          padding: 0 15px;
+        }
+        .nav-menu button {
+          font-size: 13px;
+          padding: 12px 15px;
+        }
+        .hero-form {
+          padding: 20px 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="header">
+      <img src="logo/logo.png" alt="RE/MAX Seu Imóvel" class="header-logo" />
+    </header>
+
+    <section class="hero">
+      <div class="hero-logo-container">
+        <img src="logo/logo1.png" alt="Paradiso Logo" class="hero-logo" />
+      </div>
+
+      <div class="hero-form-wrapper">
+        <h2 class="hero-form-title">
+          Cadastre-se e receba todas as informações sobre nosso empreendimento!
+        </h2>
+
+        <!-- ✅ FORM TOPO (fetch via JS) -->
+        <form class="hero-form" id="heroForm" novalidate>
+          <input type="text" name="nome" placeholder="* Nome" required />
+          <input type="email" name="email" placeholder="* Email" required />
+          <input type="tel" name="telefone" placeholder="* Telefone" required />
+          <button type="submit" class="hero-form-button">Enviar</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="nav-menu-wrapper">
+      <nav class="nav-menu" aria-label="Menu principal">
+        <button onclick="scrollToSection('detalhes')">Detalhes</button>
+        <button onclick="scrollToSection('galeria')">Galeria</button>
+        <button onclick="scrollToSection('endereco')">Endereço</button>
+        <button onclick="scrollToSection('contato')">Contato</button>
+      </nav>
+    </div>
+
+    <section class="section-sobre">
+      <div class="sobre-container">
+        <div class="sobre-content">
+          <h2 id="sobre-title">PARADISO</h2>
+          <p>
+            O <span class="highlight">Paradiso</span> é um loteamento
+            residencial de alto padrão que reúne
+            <span class="highlight">segurança, conforto e beleza</span>. Cercado
+            de natureza e paisagens naturais, seu novo destino vai ser o cenário
+            perfeito para construir seus melhores sonhos.
+          </p>
+        </div>
+
+        <div class="sobre-map">
+          <img src="localizaçao.png" alt="Mapa de localização do Paradiso" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section-peek" aria-hidden="true">
+      <div class="peek-bg" id="peekBg"></div>
+    </section>
+
+    <section class="section-detalhes" id="detalhes">
+      <div class="detalhes-container">
+        <div class="section-title">
+          <h2 id="detalhes-title">DETALHES</h2>
+        </div>
+
+        <div class="detalhes-cards">
+          <div class="detail-card">
+            <h3>Terreno</h3>
+            <p>15,57 hectares</p>
+          </div>
+          <div class="detail-card">
+            <h3>Número de Lotes</h3>
+            <p>284</p>
+          </div>
+          <div class="detail-card">
+            <h3>Lotes m²</h3>
+            <p>450 m²</p>
+          </div>
+          <div class="detail-card">
+            <h3>Localização</h3>
+            <p>Icaraizinho de Amontada<br />Às margens da CE 176</p>
+          </div>
+        </div>
+
+        <div class="detalhes-image">
+          <img
+            src="vista da areaaaaaa.png"
+            alt="Vista aérea do empreendimento"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="section-comprar">
+      <div class="comprar-container">
+        <div class="section-title">
+          <h2 id="comprar-title">POR QUE COMPRAR NA PLANTA?</h2>
+        </div>
+
+        <div class="comprar-cards">
+          <div class="comprar-card">
+            <h3>Valorização Garantida</h3>
+            <p>Invista agora e colha os frutos da valorização do imóvel.</p>
+          </div>
+          <div class="comprar-card">
+            <h3>Personalização Exclusiva</h3>
+            <p>Ótimas opções de customização para seu projeto.</p>
+          </div>
+          <div class="comprar-card">
+            <h3>Condições Especiais</h3>
+            <p>
+              Ofertas exclusivas para quem embarcar nesta jornada desde o
+              início.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-galeria" id="galeria">
+      <div class="galeria-container">
+        <div class="section-title">
+          <h2 id="galeria-title">GALERIA</h2>
+        </div>
+
+        <div class="galeria-slider" aria-label="Galeria de imagens">
+          <div class="galeria-track" id="galeriaTrack">
+            <div class="galeria-item">
+              <img src="vista da areaaaaaa.png" alt="Vista panorâmica 1" />
+            </div>
+            <div class="galeria-item">
+              <img src="area2.png" alt="Vista panorâmica 2" />
+            </div>
+            <div class="galeria-item">
+              <img src="area2.png" alt="Vista panorâmica 3" />
+            </div>
+          </div>
+          <button
+            class="slider-arrow left"
+            aria-label="Imagem anterior"
+            id="prevBtn"
+          >
+            ‹
+          </button>
+          <button
+            class="slider-arrow right"
+            aria-label="Próxima imagem"
+            id="nextBtn"
+          >
+            ›
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-localizacao" id="endereco">
+      <div class="localizacao-container">
+        <div class="section-title">
+          <h2 id="localizacao-title">LOCALIZAÇÃO</h2>
+        </div>
+
+        <div class="map-container">
+          <iframe
+            src="https://www.google.com/maps?q=Paradiso+Icaraí,+CE-176,+KM+07,+Icaraí,+Amontada+-+CE&output=embed"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Mapa de localização do Paradiso"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-contato" id="contato">
+      <div class="contato-container">
+        <p class="contato-text" id="contato-title">
+          Este é o momento de tornar seu sonho uma realidade! Entre em contato
+          para descobrir todos os detalhes do seu futuro lar.
+        </p>
+
+        <!-- ✅ FORM FINAL (fetch via JS) -->
+        <form class="contato-form" id="contatoForm" novalidate>
+          <input type="text" name="nome" placeholder="* Nome" required />
+          <input type="email" name="email" placeholder="* Email" required />
+          <input type="tel" name="telefone" placeholder="* Telefone" required />
+          <button type="submit">Enviar</button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer"></footer>
+            <!-- SOCIAL ICONS -->
+        <div class="footer-social" aria-label="Redes sociais">
+          <a href="#" class="social-icon" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+            <!-- Facebook -->
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 12a10 10 0 1 0-11.5 9.9v-7H8v-3h2.5V9.7c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.5V12H17l-.4 3h-2.7v7A10 10 0 0 0 22 12z"/>
+            </svg>
+          </a>
+
+          <a href="#" class="social-icon" aria-label="Twitter/X" target="_blank" rel="noopener noreferrer">
+            <!-- X (Twitter) -->
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18.9 2H22l-6.8 7.8L23 22h-6.7l-5.2-6.7L5.3 22H2l7.4-8.5L1 2h6.8l4.7 6.1L18.9 2zm-1.2 18h1.7L6.2 3.9H4.4L17.7 20z"/>
+            </svg>
+          </a>
+
+          <a href="#" class="social-icon" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+            <!-- Instagram -->
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm10 2H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm-5 4.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2zm0 2A1.8 1.8 0 1 0 13.8 12 1.8 1.8 0 0 0 12 10.2zM17.8 6.2a.9.9 0 1 1-.9.9.9.9 0 0 1 .9-.9z"/>
+            </svg>
+          </a>
+
+          <a href="#" class="social-icon" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
+            <!-- YouTube -->
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.9 4.7 12 4.7 12 4.7s-5.9 0-7.5.4A3 3 0 0 0 2.4 7.2 31 31 0 0 0 2 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.6.4 7.5.4 7.5.4s5.9 0 7.5-.4a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22 12a31 31 0 0 0-.4-4.8zM10 15.5v-7l6 3.5-6 3.5z"/>
+            </svg>
+          </a>
+        </div>
+
+      <div class="footer-container">
+        <div class="footer-divider"></div>
+
+        <div class="footer-logo">
+          <img src="logo/logo.png" alt="RE/MAX Seu Imóvel" />
+        </div>
+
+        <div class="footer-company">
+          <h4>RE/MAX Seu Imóvel</h4>
+          <p>Avenida Washington Soares, 8660 B</p>
+          <p>Messejana, Fortaleza - CE, 60841-032</p>
+        </div>
+
+        <div class="footer-legal">
+          <p>Copyright © Remax Seu Imóvel – Todos os direitos reservados.</p>
+          <a
+            href="https://web.seuimovel.com.br/termos-e-politicas"
+            class="btn-termos"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Acessar termos e políticas
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <a
+      href="https://wa.me/558598118888"
+      class="whatsapp-float"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Contato via WhatsApp"
+    >
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path
+          d="M16 0c-8.837 0-16 7.163-16 16 0 2.825 0.737 5.607 2.137 8.048l-2.137 7.952 8.188-2.113c2.35 1.312 5.019 2.113 7.812 2.113 8.837 0 16-7.163 16-16s-7.163-16-16-16zM16 29.5c-2.547 0-5.043-0.725-7.2-2.1l-0.518-0.3-5.362 1.387 1.4-5.213-0.337-0.55c-1.512-2.238-2.313-4.838-2.313-7.537 0-7.45 6.05-13.5 13.5-13.5s13.5 6.05 13.5 13.5-6.05 13.5-13.5 13.5zM22.988 19.35c-0.387-0.2-2.3-1.137-2.662-1.262-0.363-0.138-0.625-0.2-0.887 0.2s-1.025 1.262-1.25 1.525c-0.237 0.262-0.462 0.3-0.85 0.1s-1.65-0.612-3.137-1.938c-1.163-1.037-1.95-2.325-2.175-2.713-0.225-0.387-0.025-0.6 0.175-0.787 0.175-0.175 0.387-0.463 0.575-0.688 0.2-0.225 0.263-0.387 0.4-0.637 0.137-0.263 0.063-0.488-0.038-0.688s-0.887-2.137-1.213-2.925c-0.325-0.775-0.65-0.663-0.887-0.675-0.225-0.012-0.487-0.012-0.75-0.012s-0.7 0.1-1.063 0.488c-0.363 0.387-1.387 1.35-1.387 3.3s1.413 3.825 1.613 4.088c0.2 0.262 2.8 4.275 6.788 5.988 0.95 0.412 1.688 0.65 2.263 0.837 0.95 0.3 1.813 0.262 2.5 0.162 0.762-0.112 2.3-0.937 2.625-1.85 0.325-0.912 0.325-1.688 0.225-1.85-0.087-0.175-0.35-0.275-0.737-0.475z"
+        />
+      </svg>
+    </a>
+
+    <script>
+      // ============================
+      // CONFIG
+      // ============================
+      // PRODUÇÃO: use /webhook/... e workflow Active
+      const WEBHOOK_PARADISO =
+        "https://automacao.system.seuimovel.com.br/webhook/lead-site";
+
+      async function sendToWebhook(payload) {
+        const body = new URLSearchParams();
+        body.append("nome", payload.nome || "");
+        body.append("email", payload.email || "");
+        body.append("telefone", payload.telefone || "");
+        body.append("origem", payload.origem || "");
+
+        const resp = await fetch(WEBHOOK_PARADISO, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+          },
+          body,
+        });
+
+        if (!resp.ok) {
+          const text = await resp.text().catch(() => "");
+          throw new Error(`Webhook erro ${resp.status}: ${text}`);
+        }
+
+        return true;
+      }
+
+      function bindForm(formId, origem) {
+        const form = document.getElementById(formId);
+        if (!form) return;
+
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const btn = form.querySelector(
+            'button[type="submit"], input[type="submit"]'
+          );
+
+          const originalText =
+            btn?.tagName?.toLowerCase() === "input"
+              ? btn.value
+              : btn?.textContent || "Enviar";
+
+          const nome =
+            form.querySelector('input[name="nome"]')?.value?.trim() || "";
+          const email =
+            form.querySelector('input[name="email"]')?.value?.trim() || "";
+          const telefone =
+            form.querySelector('input[name="telefone"]')?.value?.trim() || "";
+
+          // validação simples
+          if (!nome || !email || !telefone) {
+            alert("⚠️ Preencha nome, email e telefone.");
+            return;
+          }
+
+          try {
+            if (btn) {
+              btn.disabled = true;
+              if (btn.tagName.toLowerCase() === "input")
+                btn.value = "ENVIANDO...";
+              else btn.textContent = "ENVIANDO...";
+            }
+
+            await sendToWebhook({ nome, email, telefone, origem });
+
+            alert("✅ Cadastro enviado! Entraremos em contato em breve.");
+            form.reset();
+          } catch (err) {
+            console.error("❌ Erro ao enviar:", err);
+            alert(
+              "❌ Não consegui enviar agora. Abra o Console (F12) e me mande o erro."
+            );
+          } finally {
+            if (btn) {
+              btn.disabled = false;
+              if (btn.tagName.toLowerCase() === "input")
+                btn.value = originalText;
+              else btn.textContent = originalText;
+            }
+          }
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        bindForm("heroForm", "Paradiso - Hero");
+        bindForm("contatoForm", "Paradiso - Contato");
+      });
+
+      const track = document.getElementById("galeriaTrack");
+      const items = Array.from(track.querySelectorAll(".galeria-item"));
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+
+      let index = 0;
+
+      function updateSlider() {
+        const itemWidth = items[0].getBoundingClientRect().width;
+        track.style.transform = `translateX(-${index * itemWidth}px)`;
+      }
+
+      nextBtn.addEventListener("click", () => {
+        index = (index + 1) % items.length;
+        updateSlider();
+      });
+
+      prevBtn.addEventListener("click", () => {
+        index = (index - 1 + items.length) % items.length;
+        updateSlider();
+      });
+
+      window.addEventListener("resize", updateSlider);
+      window.addEventListener("load", updateSlider);
+    </script>
+  </body>
+</html>
